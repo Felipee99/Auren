@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ÁUREN — descubre algo diferente. Productos seleccionados con estilo, utilidad e innovación.">
+  <title>ÁUREN — Descubre algo diferente</title>
+  <style>
+    :root{
+      --bg:#08090b;
+      --bg-soft:#101114;
+      --gold:#d7ad58;
+      --gold-light:#f1d38a;
+      --text:#f5f1e8;
+      --muted:#a9a6a0;
+      --line:rgba(215,173,88,.22);
+      --card:rgba(255,255,255,.045);
+      --max:1180px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 80% 10%,rgba(215,173,88,.11),transparent 28%),
+        radial-gradient(circle at 10% 55%,rgba(255,255,255,.035),transparent 25%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(calc(100% - 40px),var(--max));margin:auto}
+    .gold{color:var(--gold-light)}
+
+    nav{
+      position:fixed;top:0;left:0;width:100%;z-index:20;
+      background:rgba(8,9,11,.72);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:.32em;font-weight:600}
+    .brand-mark{
+      width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;
+      display:grid;place-items:center;color:var(--gold-light);font-weight:500;font-size:18px;
+    }
+    .nav-links{display:flex;gap:34px;color:#c8c5be;font-size:13px;letter-spacing:.08em}
+    .nav-links a{transition:.25s}
+    .nav-links a:hover{color:var(--gold-light)}
+    .nav-cta{
+      border:1px solid var(--line);padding:10px 18px;border-radius:999px;
+      font-size:12px;letter-spacing:.08em;color:var(--gold-light);
+      transition:.25s
+    }
+    .nav-cta:hover{background:rgba(215,173,88,.1);border-color:var(--gold)}
+
+    .hero{min-height:100vh;display:grid;place-items:center;position:relative;padding:140px 0 90px}
+    .hero:before{
+      content:"";position:absolute;width:560px;height:560px;border-radius:50%;
+      border:1px solid rgba(215,173,88,.08);right:-180px;top:15%;
+      box-shadow:0 0 120px rgba(215,173,88,.08);
+    }
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+    .eyebrow{color:var(--gold-light);font-size:11px;letter-spacing:.35em;text-transform:uppercase;margin-bottom:24px}
+    h1{font-size:clamp(60px,10vw,128px);line-height:.82;letter-spacing:.1em;font-weight:300}
+    .hero-copy{max-width:590px;margin-top:30px;color:var(--muted);font-size:18px}
+    .hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+    .btn{padding:14px 24px;border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:.25s}
+    .btn-primary{background:var(--gold);color:#111}
+    .btn-primary:hover{transform:translateY(-2px);background:var(--gold-light)}
+    .btn-secondary{border:1px solid rgba(255,255,255,.14);color:#ddd8ce}
+    .btn-secondary:hover{border-color:var(--gold);color:var(--gold-light)}
+
+    .hero-art{height:480px;position:relative;display:grid;place-items:center}
+    .orb{
+      width:340px;height:340px;border-radius:50%;
+      border:1px solid rgba(215,173,88,.5);
+      box-shadow:0 0 80px rgba(215,173,88,.11), inset 0 0 80px rgba(215,173,88,.05);
+      display:grid;place-items:center;position:relative;
+      background:radial-gradient(circle,rgba(215,173,88,.12),transparent 62%);
+    }
+    .orb:before,.orb:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+    .orb:before{inset:28px}
+    .orb:after{inset:70px;border-color:rgba(215,173,88,.15)}
+    .a-logo{font-size:170px;font-weight:200;line-height:1;color:var(--gold-light);position:relative;z-index:2}
+    .spark{position:absolute;color:var(--gold-light);font-size:22px;top:26%;right:25%}
+    .orbit{position:absolute;width:430px;height:150px;border:1px solid rgba(215,173,88,.14);border-radius:50%;transform:rotate(-22deg)}
+
+    section{padding:110px 0}
+    .section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:50px}
+    .section-kicker{font-size:11px;color:var(--gold-light);letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px}
+    h2{font-size:clamp(35px,5vw,58px);font-weight:300;line-height:1.05;letter-spacing:-.02em}
+    .section-intro{max-width:430px;color:var(--muted)}
+
+    .manifesto{
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      padding:70px 0;
+    }
+    .manifesto p{font-size:clamp(28px,4vw,52px);line-height:1.2;font-weight:300;max-width:1000px}
+    .manifesto em{font-style:normal;color:var(--gold-light)}
+
+    .values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .value{
+      min-height:270px;padding:30px;border:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+      position:relative;overflow:hidden;transition:.35s;
+    }
+    .value:hover{transform:translateY(-6px);border-color:var(--line)}
+    .value-num{font-size:12px;color:var(--gold-light);letter-spacing:.15em}
+    .value h3{font-size:26px;font-weight:400;margin:70px 0 12px}
+    .value p{color:var(--muted);font-size:14px}
+    .value:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:1px solid var(--line);right:-70px;bottom:-70px}
+
+    .collection{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .product{
+      height:330px;background:#121316;border:1px solid rgba(255,255,255,.07);
+      position:relative;overflow:hidden;display:flex;align-items:end;padding:22px;
+      transition:.35s;
+    }
+    .product:hover{transform:translateY(-5px);border-color:var(--line)}
+    .product-art{
+      position:absolute;inset:0;display:grid;place-items:center;
+      background:radial-gradient(circle at 50% 35%,rgba(215,173,88,.13),transparent 38%);
+      color:rgba(215,173,88,.7);font-size:80px;font-weight:200;
+    }
+    .product-info{position:relative;z-index:2}
+    .product-tag{font-size:9px;letter-spacing:.18em;color:var(--gold-light);text-transform:uppercase}
+    .product h3{font-size:20px;font-weight:400;margin-top:5px}
+
+    .closing{
+      text-align:center;padding:150px 0;
+      border-top:1px solid rgba(255,255,255,.06);
+      position:relative;
+    }
+    .closing p{max-width:600px;margin:22px auto 0;color:var(--muted)}
+
+    footer{border-top:1px solid rgba(255,255,255,.07);padding:35px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;color:#77746f;font-size:12px}
+    .footer-brand{color:#c8c5be;letter-spacing:.25em}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    @media(max-width:850px){
+      .nav-links{display:none}
+      .hero-grid{grid-template-columns:1fr;gap:20px}
+      .hero{padding-top:125px}
+      .hero-art{height:350px}
+      .orb{width:260px;height:260px}
+      .a-logo{font-size:125px}
+      .orbit{width:330px;height:120px}
+      .values{grid-template-columns:1fr}
+      .collection{grid-template-columns:repeat(2,1fr)}
+      .section-head{display:block}
+      .section-intro{margin-top:18px}
+    }
+    @media(max-width:520px){
+      .container{width:min(calc(100% - 28px),var(--max))}
+      .nav-inner{height:68px}
+      .nav-cta{display:none}
+      .hero-copy{font-size:16px}
+      section{padding:80px 0}
+      .collection{grid-template-columns:1fr}
+      .product{height:280px}
+      .footer-inner{display:block}
+      .footer-inner span{display:block;margin-top:10px}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand"><span class="brand-mark">A</span> ÁUREN</a>
+      <div class="nav-links">
+        <a href="#esencia">Esencia</a>
+        <a href="#valores">Valores</a>
+        <a href="#coleccion">Colección</a>
+      </div>
+      <a href="#contacto" class="nav-cta">Conócenos</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Estilo · Calidad · Innovación</div>
+          <h1>ÁUREN</h1>
+          <p class="hero-copy">
+            Una nueva forma de descubrir productos. Seleccionamos piezas que combinan
+            utilidad, estética y personalidad para quienes buscan algo más que lo convencional.
+          </p>
+          <div class="hero-actions">
+            <a href="#coleccion" class="btn btn-primary">Explorar colección</a>
+            <a href="#esencia" class="btn btn-secondary">Nuestra esencia</a>
+          </div>
+        </div>
+        <div class="hero-art reveal">
+          <div class="orbit"></div>
+          <div class="orb">
+            <span class="a-logo">A</span>
+            <span class="spark">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="esencia" class="manifesto">
+      <div class="container reveal">
+        <div class="section-kicker">Nuestra esencia</div>
+        <p>
+          No buscamos llenar tu espacio de cosas.
+          Buscamos ayudarte a encontrar aquello que
+          <em>merece formar parte de él.</em>
+        </p>
+      </div>
+    </section>
+
+    <section id="valores">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">Lo que nos define</div>
+            <h2>Una marca con<br><span class="gold">intención.</span></h2>
+          </div>
+          <p class="section-intro">
+            ÁUREN nace para conectar descubrimientos con personas. Cada producto
+            representa una oportunidad de mejorar, simplificar o simplemente disfrutar.
+          </p>
+        </div>
+
+        <div class="values">
+          <article class="value reveal">
+            <span class="value-num">01 / CURADURÍA</span>
+            <h3>Elegimos con criterio.</h3>
+            <p>No se trata de tenerlo todo. Se trata de encontrar lo que realmente vale la pena.</p>
+          </article>
+          <article class="value reveal">
+            <span class="value-num">02 / EXPERIENCIA</span>
+            <h3>Más que comprar.</h3>
+            <p>Queremos que descubrir un producto también sea parte de la experiencia.</p>
+          </article>
+          <article class="value reveal">
+            <span class="value-num">03 / EVOLUCIÓN</span>
+            <h3>Siempre hacia adelante.</h3>
+            <p>Exploramos tendencias, ideas y nuevas posibilidades para mantenernos en movimiento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="coleccion">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker">Selección ÁUREN</div>
+            <h2>Descubre algo<br><span class="gold">diferente.</span></h2>
+          </div>
+          <p class="section-intro">
+            Una colección cambiante de productos seleccionados por su diseño,
+            funcionalidad y capacidad de sorprender.
+          </p>
+        </div>
+
+        <div class="collection">
+          <article class="product reveal">
+            <div class="product-art">◉</div>
+            <div class="product-info"><div class="product-tag">Tecnología</div><h3>Innovación cotidiana</h3></div>
+          </article>
+          <article class="product reveal">
+            <div class="product-art">◇</div>
+            <div class="product-info"><div class="product-tag">Lifestyle</div><h3>Detalles que destacan</h3></div>
+          </article>
+          <article class="product reveal">
+            <div class="product-art">△</div>
+            <div class="product-info"><div class="product-tag">Hogar</div><h3>Espacios con carácter</h3></div>
+          </article>
+          <article class="product reveal">
+            <div class="product-art">✦</div>
+            <div class="product-info"><div class="product-tag">Selección</div><h3>Nuevos descubrimientos</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contacto">
+      <div class="container reveal">
+        <div class="section-kicker">ÁUREN</div>
+        <h2>Tu estilo.<br><span class="gold">Tu elección.</span></h2>
+        <p>
+          Nosotros nos encargamos de descubrir lo diferente.
+          Tú decides qué merece quedarse contigo.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-brand">ÁUREN</span>
+      <span>© 2026 ÁUREN · Descubre algo diferente.</span>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if(entry.isIntersecting){
+          setTimeout(() => entry.target.classList.add('show'), i * 70);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+
